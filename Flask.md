@@ -7,8 +7,11 @@ Flask is designed to make it easy to build web applications quickly and with min
 
 In this tutorial, we will walk through the basics of Flask, covering topics such as:
 
-- Setting up a Flask environment
-- Creating and organizing routes
+- [Setting up a Flask environment](Setting Up Your Flask Environment)
+- [Templates for routes (pages)]()
+- [User inputs and forms]()
+
+This tutorial was based on [this YouTube playlist](https://www.youtube.com/watch?v=QnDWIZuWYW0&list=PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH&index=2&ab_channel=CoreySchafer) and created with the help of ChatGPT
 
 ## Setting up Flask environment
 Certainly! Below is an example section for setting up a Flask environment in your tutorial:
