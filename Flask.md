@@ -7,7 +7,7 @@ Flask is designed to make it easy to build web applications quickly and with min
 
 In this tutorial, we will walk through the basics of Flask, covering topics such as:
 
-- [Setting up a Flask environment](Setting Up Your Flask Environment)
+- [Setting up a Flask environment](#Setting Up Your Flask Environment)
 - [Templates for routes (pages)]()
 - [User inputs and forms]()
 
