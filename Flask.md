@@ -36,7 +36,9 @@ Now, let's create a simple Flask application to make sure everything is set up c
 ```python
 from flask import Flask
 
+# Instatiating Flask and passing the module (for more on __name__ check the python tutorial)
 app = Flask(__name__)
+
 
 @app.route('/')
 def hello_world():
@@ -57,3 +59,40 @@ python app.py
 ```
 
 You should see output indicating that the Flask development server is running. Open your web browser and go to [http://localhost:5000](http://localhost:5000). You should see your "Hello, Flask World!" message.
+
+<details>
+<summary> Explaination of the code </summary>
+In Flask, the `@app.route` decorator is used to associate a URL route with a specific function. This decorator tells Flask that when a particular URL is accessed, it should execute the decorated function and return the result as the response to that URL.
+
+Here's a breakdown of the `@app.route` decorator:
+
+1. **`@app`**: This is a reference to the Flask application instance. When you create a Flask application, you typically create an instance of the `Flask` class and assign it to a variable named `app`. This variable is then used to define routes, handle requests, and more.
+
+2. **`.route`**: This is a method of the Flask application object (`app`). It is used to define a route for the web application.
+
+When you use `@app.route('/some_path')` as a decorator above a function definition, you are telling Flask that the function below is associated with the specified URL path (`'/some_path'` in this case).
+
+Here's a simple example:
+
+```python
+from flask import Flask
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return 'Welcome to the home page!'
+
+@app.route('/about')
+def about():
+    return 'This is the about page.'
+```
+
+In this example:
+
+- When a user accesses the root URL (`'/'`), the `home` function is executed, and the message "Welcome to the home page!" is returned.
+
+- When a user accesses the URL `'/about'`, the `about` function is executed, and the message "This is the about page." is returned.
+
+Decorators in Python, in general, are a way to modify or extend the behavior of functions or methods. They are applied using the `@decorator` syntax. In the case of Flask, the `@app.route` decorator helps Flask map specific URLs to the corresponding functions, making it easy to define the behavior of your web application for different routes. They are *kinda* like C++ template (not really but gives you an idea)
+</details>
