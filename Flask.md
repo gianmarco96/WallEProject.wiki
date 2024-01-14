@@ -9,7 +9,7 @@ In this tutorial, we will walk through the basics of Flask, covering topics such
 
 - [Setting up a Flask environment](#setting-up-flask-environment)
 - [Templates for routes (pages)](#templates)
-- [User inputs and forms](Handling-User-Inputs-with-Flask-GET-and-POST-Methods)
+- [User inputs and forms](#Handling-User-Inputs-with-Flask-GET-and-POST-Methods)
 
 This tutorial was based on [this YouTube playlist](https://www.youtube.com/watch?v=QnDWIZuWYW0&list=PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH&index=2&ab_channel=CoreySchafer) and created with the help of ChatGPT
 
