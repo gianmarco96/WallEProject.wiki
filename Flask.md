@@ -195,11 +195,13 @@ Now, your template includes a dynamic variable `name` that is passed from the Fl
 
 That's it! You've successfully created and used HTML templates in Flask. This is just the beginning – Flask and Jinja2 provide powerful features for building dynamic and interactive web applications.
 
+
+
 # Handling User Inputs with Flask: GET and POST Methods
 
 In this tutorial, we'll explore how to handle user inputs using Flask. We'll create a simple web page with a slider, a button, and a text input. We'll use both GET and POST methods to obtain and process user inputs.
 
-## Step 2: Create Flask Application
+## Step 1: Create Flask Application
 
 Create a file named `app.py` and set up a basic Flask application:
 
@@ -229,11 +231,11 @@ if __name__ == '__main__':
     app.run(debug=True)
 ```
 
-## Step 3: Create Templates Folder
+## Step 2: Create Templates Folder
 
 Inside your project directory, create a folder named `templates`.
 
-## Step 4: Create HTML Template
+## Step 3: Create HTML Template
 
 In the `templates` folder, create a file named `index.html`. Add HTML code for the form, slider, button, and text input:
 
@@ -271,7 +273,7 @@ In the `templates` folder, create a file named `index.html`. Add HTML code for t
 </html>
 ```
 
-## Step 5: Run Your Flask App
+## Step 4: Run Your Flask App
 
 In the terminal, run your Flask application:
 
