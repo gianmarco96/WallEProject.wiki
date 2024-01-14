@@ -287,6 +287,8 @@ That's it! You've successfully handled user inputs with Flask using both GET and
 
 ## A little extra
 
+*Side note:* In this tutorial Server = Flask | Client = (HTML) Webpage
+
 In Flask, you can use JavaScript to handle the change event of the slider on the client side and then trigger an action on the server side when the slider value is changed. Here's a simple example of how you can achieve this:
 
 ### Step 1: Modify your HTML template (`templates/index.html`)
