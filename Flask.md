@@ -9,7 +9,7 @@ In this tutorial, we will walk through the basics of Flask, covering topics such
 
 - [Setting up a Flask environment](#setting-up-flask-environment)
 - [Templates for routes (pages)](#templates)
-- [User inputs and forms]()
+- [User inputs and forms](Handling-User-Inputs-with-Flask:-GET-and-POST-Methods)
 
 This tutorial was based on [this YouTube playlist](https://www.youtube.com/watch?v=QnDWIZuWYW0&list=PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH&index=2&ab_channel=CoreySchafer) and created with the help of ChatGPT
 
@@ -194,3 +194,92 @@ if __name__ == '__main__':
 Now, your template includes a dynamic variable `name` that is passed from the Flask route.
 
 That's it! You've successfully created and used HTML templates in Flask. This is just the beginning – Flask and Jinja2 provide powerful features for building dynamic and interactive web applications.
+
+# Handling User Inputs with Flask: GET and POST Methods
+
+In this tutorial, we'll explore how to handle user inputs using Flask. We'll create a simple web page with a slider, a button, and a text input. We'll use both GET and POST methods to obtain and process user inputs.
+
+## Step 2: Create Flask Application
+
+Create a file named `app.py` and set up a basic Flask application:
+
+```python
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    if request.method == 'POST':
+        # Handle form submissions
+        slider_value = int(request.form.get('slider'))
+        button_clicked = request.form.get('button')
+        text_input = request.form.get('text_input')
+        # Process the data as needed
+
+    else:
+        # Render the initial page
+        slider_value = 50  # Default slider value
+        button_clicked = None
+        text_input = ''
+
+    return render_template('index.html', slider_value=slider_value, button_clicked=button_clicked, text_input=text_input)
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+## Step 3: Create Templates Folder
+
+Inside your project directory, create a folder named `templates`.
+
+## Step 4: Create HTML Template
+
+In the `templates` folder, create a file named `index.html`. Add HTML code for the form, slider, button, and text input:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask User Inputs Tutorial</title>
+</head>
+<body>
+    <h1>Control the Elements</h1>
+    
+    <form method="post" action="/">
+        <label for="slider">Slider:</label>
+        <input type="range" id="slider" name="slider" min="0" max="100" value="{{ slider_value }}">
+        <br>
+
+        <label for="button">Button:</label>
+        <button type="submit" name="button" value="clicked">Click me!</button>
+        <br>
+
+        <label for="text_input">Text Input:</label>
+        <input type="text" id="text_input" name="text_input" value="{{ text_input }}">
+        <br>
+
+        <input type="submit" value="Submit">
+    </form>
+    
+    {% if button_clicked %}
+        <p>Button clicked!</p>
+    {% endif %}
+</body>
+</html>
+```
+
+## Step 5: Run Your Flask App
+
+In the terminal, run your Flask application:
+
+```bash
+python app.py
+```
+
+Visit [http://localhost:5000](http://localhost:5000) in your browser. You can now control the slider, click the button, and enter text. The page will display the current values and inform you if the button was clicked.
+
+That's it! You've successfully handled user inputs with Flask using both GET and POST methods.
+
