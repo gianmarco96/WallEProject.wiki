@@ -284,6 +284,9 @@ python app.py
 Visit [http://localhost:5000](http://localhost:5000) in your browser. You can now control the slider, click the button, and enter text. The page will display the current values and inform you if the button was clicked.
 
 That's it! You've successfully handled user inputs with Flask using both GET and POST methods.
+
+### A little extra
+
 In Flask, you can use JavaScript to handle the change event of the slider on the client side and then trigger an action on the server side when the slider value is changed. Here's a simple example of how you can achieve this:
 
 ### Step 1: Modify your HTML template (`templates/index.html`)
