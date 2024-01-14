@@ -8,7 +8,7 @@ Flask is designed to make it easy to build web applications quickly and with min
 In this tutorial, we will walk through the basics of Flask, covering topics such as:
 
 - [Setting up a Flask environment](#setting-up-flask-environment)
-- [Templates for routes (pages)]()
+- [Templates for routes (pages)](#templates)
 - [User inputs and forms]()
 
 This tutorial was based on [this YouTube playlist](https://www.youtube.com/watch?v=QnDWIZuWYW0&list=PL-osiE80TeTs4UjLw5MM6OjgkjFeUxCYH&index=2&ab_channel=CoreySchafer) and created with the help of ChatGPT
@@ -48,6 +48,7 @@ def hello_world():
     return 'Hello, Flask World!'
 
 if __name__ == '__main__':
+    # With debug = True we are setting the programme to rerun every time we save the python script
     app.run(debug=True)
 ```
 
@@ -99,3 +100,97 @@ In this example:
 
 Decorators in Python, in general, are a way to modify or extend the behavior of functions or methods. They are applied using the `@decorator` syntax. In the case of Flask, the `@app.route` decorator helps Flask map specific URLs to the corresponding functions, making it easy to define the behavior of your web application for different routes. They are *kinda* like C++ template (not really but gives you an idea)
 </details>
+
+# Templates
+Flask provides a powerful templating engine called Jinja2, which allows you to embed dynamic content in your HTML files. 
+
+## Step 1: Create Flask Application
+
+Create a file named `app.py` and set up a basic Flask application:
+
+```python
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+## Step 2: Create Templates Folder
+
+Inside your project directory, create a folder named `templates`. Flask looks for templates in this folder by default.
+
+## Step 3: Create HTML Template
+
+In the `templates` folder, create a file named `index.html`. Add some basic HTML content:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Templates Tutorial</title>
+</head>
+<body>
+    <h1>Hello from Flask!</h1>
+    <p>This is a simple HTML template.</p>
+</body>
+</html>
+```
+
+## Step 4: Run Your Flask App
+
+In the terminal, run your Flask application:
+
+```bash
+python app.py
+```
+
+Visit [http://localhost:5000](http://localhost:5000) in your browser, and you should see your HTML template rendered.
+
+## Step 5: Dynamic Content with Jinja2
+
+Jinja2 allows you to inject dynamic content into your HTML templates. Update your `app.py` and `index.html` as follows:
+
+### app.py
+
+```python
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    name = "Flask User"
+    return render_template('index.html', name=name)
+
+if __name__ == '__main__':
+    app.run(debug=True)
+```
+
+### index.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Templates Tutorial</title>
+</head>
+<body>
+    <h1>Hello, {{ name }}!</h1>
+    <p>This is a simple HTML template with dynamic content.</p>
+</body>
+</html>
+```
+
+Now, your template includes a dynamic variable `name` that is passed from the Flask route.
+
+That's it! You've successfully created and used HTML templates in Flask. This is just the beginning – Flask and Jinja2 provide powerful features for building dynamic and interactive web applications.
